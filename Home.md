@@ -118,4 +118,4 @@ public class QueryExample {
 }
 ```
 
-link para o projeto deste tutorial: [link](https://github.com/yuribtt/TesteG)
+[link deste tutorial](https://github.com/yuribtt/TesteG)
