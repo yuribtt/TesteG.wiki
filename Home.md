@@ -74,6 +74,24 @@ Este exemplo mostra como usar o Graphast para instanciar um grafo a partir de um
 
 O código abaixo ilustra os passos:
 
+```java
+public class GenerateGraphExample {
+
+    public GraphBounds monacoExample() {
+        String osmFile = this.getClass().getResource("/monaco-150112.osm.pbf").getPath();
+        String graphastMonacoDir = Configuration.USER_HOME + "/graphast/test/monaco";
+
+        GraphBounds graph = new OSMImporterImpl(osmFile, graphastMonacoDir).execute();
+
+        POIImporter.importPoIList(graph, "src/main/resources/monaco-latest.csv");
+
+        CostGenerator.generateAllSyntheticEdgesCosts(graph);
+
+        return graph;
+    }
+}
+```
+
 Com o método para gerar um grafo de Monaco iremos, neste exemplo, instanciá-lo e realizar uma busca por menor caminho entre dois pontos utilizando o método de Dijkstra
 
 1. Instanciar o grafo
@@ -82,3 +100,20 @@ Com o método para gerar um grafo de Monaco iremos, neste exemplo, instanciá-lo
 
 O código abaixo ilustra os passos:
 
+```java
+public class QueryExample {
+
+    public static void main(String[] agrs) {
+
+        Graph graph = new GenerateGraphExample().monacoExample();
+
+        AbstractShortestPathService service = new DijkstraConstantWeight(graph);
+
+        Long source = graph.getNodeId(43.740174,7.424376);
+        Long target = graph.getNodeId(43.735554,7.416147);
+        Path shortestPath = service.shortestPath(source, target);
+
+    }
+
+}
+```
