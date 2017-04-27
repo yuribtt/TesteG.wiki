@@ -12,26 +12,26 @@ EdgeImpl
 
 ![](https://github.com/yuribtt/hello-world/blob/master/EdgeImpl.jpg)
 
-> Observe que *EdgeImpl* não referência os objetos nós que a formam, mas sim os **id** dos *NodeImpl*
+> Observe que *EdgeImpl* não referencia os objetos nós que a formam, mas sim os **id** dos *NodeImpl*
 
 GraphImpl
 
 ![](https://github.com/yuribtt/hello-world/blob/master/GraphImpl.jpg)
 
-> Observe que *GraphImpl* não referência os objetos nós e arestas que o formam, mas sim os **id** dos *NodeImpl* e das *EdgeImpl*
+> Observe que *GraphImpl* não referencia os objetos nós e arestas que o formam, mas sim os **id** dos *NodeImpl* e das *EdgeImpl*
 
 
 ## Algoritmos
 Graphast oferece dois tipos de algoritmo: menor caminho(Dijkstra e A Star) e vizinhos mais próximos(KNN)
 
-Os serviços de menor caminho estendem a classe **AbstractShortestPathService**, que por sua vez implementa a interface **ShortestPathService**. Estes serviços retornam um **Path** representando o menor caminho
+Os serviços de menor caminho estendem a classe **AbstractShortestPathService**, que por sua vez implementa a interface **ShortestPathService**. Estes serviços retornam um objeto **Path** representando o menor caminho
 
 Os serviços de vizinhos mais próximos estendem a classe **AbstractKNNService**
 
 ### Dijkstra
 Os serviços Dijkstra estendem a classe abstrata **Dijkstra**
 
-A classe Dijkstra implementa o algoritmo de Dijkstra para menor caminho entre dois pontos no grafo. O método **shortestPath** recebe um *Node* fonte, um *Node* destino, uma *Date* e retorna um *Path*. Existem mais três assinaturas para este método, diferenciando entre nós passados como *long* ou a dispensa de uma *Date*
+A classe Dijkstra implementa o algoritmo de Dijkstra para menor caminho entre dois nós do grafo. O método **shortestPath** recebe um *Node* fonte, um *Node* destino, uma *Date* e retorna um *Path*. Existem mais três assinaturas para este método, em algumas os parâmetros fonte e destino podem ser do tipo *long* ou o parâmetro *Date* deixa de ser necessário
 
 É importante atentar para o método abstrato **expandVertex**, ele é usado em **shortestPath**. A implementação deste método determinará qual variação de Dijkstra será usada. O Graphast oferece duas opções: peso constante e função linear
 
@@ -44,7 +44,7 @@ A classe Dijkstra implementa o algoritmo de Dijkstra para menor caminho entre do
 ### A Star
 Os serviços A Star estendem a classe abstrata **AStar**
 
-A classe **AStar** implementa o algoritmo A Star para menor caminho entre dois pontos no grafo. O método **shortestPath** recebe um *Node* fonte, um *Node* destino, uma *Date* e retorna um *Path*. Este método possui mais três variações de assinatura, diferenciadas por passar nós como *long* ou não exigir uma *Date*
+A classe **AStar** implementa o algoritmo A Star para menor caminho entre dois pontos no grafo. O método **shortestPath** recebe um *Node* fonte, um *Node* destino, uma *Date* e retorna um *Path*. Este método possui mais três variações de assinatura, em algumas os parâmetros fonte e destino podem ser do tipo *long* ou o parâmetro *Date* deixa de ser necessário
 
 É importante atentar para o método abstrato **expandVertex**, ele é usado em **shortestPath**. A implementação deste método determinará qual variação de A Star será usada. O Graphast oferece duas opções: peso constante e função linear
 
