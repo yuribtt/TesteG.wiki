@@ -2,23 +2,23 @@
 
 ## Estrutura de Dados
 
-O modelo de grafo é representado por 3 classes no Graphast: 
+O modelo de grafo é representado por 3 interfaces no Graphast: 
 
-NodeImpl
+Node
 
-![](https://github.com/yuribtt/hello-world/blob/master/NodeImpl.jpg)
+![](https://github.com/yuribtt/TesteG/blob/master/graphast_Node.jpg)
 
-EdgeImpl
+Edge
 
-![](https://github.com/yuribtt/hello-world/blob/master/EdgeImpl.jpg)
+![](https://github.com/yuribtt/TesteG/blob/master/graphast_Edge.jpg)
 
-> Observe que *EdgeImpl* não referencia os objetos nós que a formam, mas sim os **id** dos *NodeImpl*
+> Observe que as arestas não referenciam os objetos nós(vértices) que a formam, mas sim os **id** destes nós
 
-GraphImpl
+Graph
 
-![](https://github.com/yuribtt/hello-world/blob/master/GraphImpl.jpg)
+![](https://github.com/yuribtt/TesteG/blob/master/graphast_Graph.jpg)
 
-> Observe que *GraphImpl* não referencia os objetos nós e arestas que o formam, mas sim os **id** dos *NodeImpl* e das *EdgeImpl*
+> As interfaces são base para implementações de modelos, no entanto, o Graphast-core possui suas próprias implementações (*GraphImpl*, *EdgeImpl* e *NodeImpl*)
 
 
 ## Algoritmos
@@ -36,32 +36,32 @@ A classe Dijkstra implementa o algoritmo de Dijkstra para menor caminho entre do
 É importante atentar para o método abstrato **expandVertex**, ele é usado em **shortestPath**. A implementação deste método determinará qual variação de Dijkstra será usada. O Graphast oferece duas opções: peso constante e função linear
 
 #### Dijkstra de Peso Constante
-> É traduzido na classe **DijkstraConstantWeight** e implementa o método **expandVertex** baseado nas distâncias do grafo
+> Usado na classe **DijkstraConstantWeight**, implementa o método **expandVertex** baseado nas distâncias do grafo
 
 #### Dijkstra com Função Linear
-> É traduzido na classe **DijkstraLinearFunction** e implementa o método **expandVertex** baseado no vetor de tempos do grafo
+> Usado na classe **DijkstraLinearFunction**, implementa o método **expandVertex** baseado no vetor de tempos do grafo
 
-### A Star
+### A-Star
 Os serviços A Star estendem a classe abstrata **AStar**
 
-A classe **AStar** implementa o algoritmo A Star para menor caminho entre dois pontos no grafo. O método **shortestPath** recebe um *Node* fonte, um *Node* destino, uma *Date* e retorna um *Path*. Este método possui mais três variações de assinatura, em algumas os parâmetros fonte e destino podem ser do tipo *long* ou o parâmetro *Date* deixa de ser necessário
+A classe **AStar** implementa o algoritmo A-Star para menor caminho entre dois pontos no grafo. O método **shortestPath** recebe um *Node* fonte, um *Node* destino, uma *Date* e retorna um *Path*. Este método possui mais três variações de assinatura, em algumas os parâmetros fonte e destino podem ser do tipo *long* ou o parâmetro *Date* deixa de ser necessário
 
-É importante atentar para o método abstrato **expandVertex**, ele é usado em **shortestPath**. A implementação deste método determinará qual variação de A Star será usada. O Graphast oferece duas opções: peso constante e função linear
+É importante atentar para o método abstrato **expandVertex**, ele é usado em **shortestPath**. A implementação deste método determinará qual variação de A-Star será usada. O Graphast oferece duas opções: peso constante e função linear
 
-#### A Star de Peso Constante
-> É traduzido na classe **AStarConstantWeight** e implementa o método **expandVertex** baseado nas distâncias do grafo
+#### A-Star de Peso Constante
+> Usado na classe **AStarConstantWeight**, implementa o método **expandVertex** baseado nas distâncias do grafo
 
-#### A Star com Função Linear
-> É traduzido na classe **AStarLinearFunction** e implementa o método **expandVertex** baseado no vetor de tempos do grafo
+#### A-Star com Função Linear
+> Usado na classe **AStarLinearFunction**, implementa o método **expandVertex** baseado no vetor de tempos do grafo
 
 ### KNN
 A classe **AbstractKNNService** implementa métodos auxiliáres para o KNN e cabe a classe concreta implementar o método **search** para realizar a busca de vizinhos mais próximos
 
 #### KNN
-> É a traduzido na classe **KNNSearch** e implementa o método **search** com base apenas nas distâncias do grafo e retorna uma lista de **NearestNeighbor**
+> Usado na classe **KNNSearch**, implementa o método **search** com base apenas nas distâncias do grafo e retorna uma lista de **NearestNeighbor**
 
 #### KNN com Restrições de Tempo
-> É a traduzido na classe **KNNTCSearch** e implementa o método **search** com base no vetor de tempos do grafo e retorna uma lista de  **NearestNeighborTC**
+> Usado na classe **KNNTCSearch**, implementa o método **search** com base no vetor de tempos do grafo e retorna uma lista de  **NearestNeighborTC**
 
 
 ## Exemplo de Uso
